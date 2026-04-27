@@ -1,0 +1,20 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+{% for proj in projetos %}
+    <div style="margin-bottom: 30px; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
+        <h3 style="color: #2c3e50;">{{ proj.nome }}</h3>
+        <p><strong>Tipo:</strong> {{ proj.tipo }}</p> <p>{{ proj.descricao }}</p>
+        
+        {% if proj.link_git %}
+            <a href="{{ proj.link_git }}" target="_blank" style="color: #24292e; text-decoration: none; font-weight: bold;">
+                <i class="fab fa-github"></i> Ver no GitHub →
+            </a>
+        {% else %}
+            <span style="color: #999;">Link do GitHub não disponível</span>
+        {% endif %}
+    </div>
+{% endfor %}
+
+{% endblock %}
